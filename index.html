@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mwai Mitumba Stores Nakuru | Quality Bales Nationwide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #000000;
+            --accent: #FFD700;
+            --accent-hover: #e6c200;
+            --text-white: #FFFFFF;
+            --text-gray: #cccccc;
+            --bg-dark: #111111;
+            --bg-card: #1a1a1a;
+            --spacing-container: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--spacing-container);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); color: black; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary { background-color: var(--accent); color: var(--primary); }
+        .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+
+        .btn-outline { border: 2px solid var(--accent); color: var(--accent); background: transparent; }
+        .btn-outline:hover { background-color: var(--accent); color: var(--primary); }
+
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; font-weight: 800; }
+        .section-subtitle { text-align: center; color: var(--text-gray); margin-bottom: 3rem; }
+        section { padding: 60px 0; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(0,0,0,0.95);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-white); }
+        .logo span { color: var(--accent); }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-link { font-weight: 600; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-link:hover { color: var(--accent); }
+        .mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            /* HERO BACKGROUND - CHANGE THIS BACK TO 'images/hero-bg.jpg' LATER */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/seed/mitumba/1600/900');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero-content p { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 30px; }
+
+        /* --- DELIVERY BANNER --- */
+        .delivery-banner {
+            background-color: var(--accent);
+            color: var(--primary);
+            text-align: center;
+            padding: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            border-bottom: 3px solid #fff;
+        }
+
+        /* --- SHOP / CATALOG --- */
+        .filters { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn {
+            background: var(--bg-card); border: 1px solid #333; color: var(--text-white);
+            padding: 8px 16px; border-radius: 20px; cursor: pointer; transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--primary); border-color: var(--accent); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+        .product-card {
+            background: var(--bg-card); border-radius: 8px; overflow: hidden;
+            border: 1px solid #333; transition: var(--transition); position: relative;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+
+        .card-img-container { height: 250px; overflow: hidden; position: relative; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .card-img-container img { transform: scale(1.1); }
+
+        .country-tag {
+            position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8);
+            color: var(--accent); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;
+            font-weight: bold; display: flex; align-items: center; gap: 5px;
+        }
+
+        .card-body { padding: 20px; }
+        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; }
+        .card-category { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 15px; }
+        .card-price { font-size: 1.3rem; color: var(--accent); font-weight: 800; margin-bottom: 15px; display: block; }
+
+        .card-actions { display: flex; gap: 10px; }
+        .card-actions .btn { flex: 1; font-size: 0.8rem; padding: 10px; }
+        .shipping-note { display: block; font-size: 0.75rem; color: var(--text-gray); text-align: center; margin-top: 10px; }
+
+        /* --- HOW IT WORKS --- */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: center; }
+        .step-card { padding: 30px; background: var(--bg-card); border-radius: 8px; border-top: 4px solid var(--accent); }
+        .step-number { font-size: 3rem; font-weight: 800; color: #333; margin-bottom: 10px; }
+        .step-title { font-size: 1.2rem; margin-bottom: 10px; color: var(--accent); }
+
+        /* --- SOCIAL PROOF (TIKTOK STYLE) --- */
+        .tiktok-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .tiktok-card {
+            width: 280px; height: 450px; background: #000; border-radius: 10px;
+            border: 1px solid #333; overflow: hidden; position: relative;
+        }
+        .tiktok-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, #000); z-index: 2; }
+        
+        /* --- ABOUT & TESTIMONIALS --- */
+        .about-grid, .testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .testimonial-card { background: var(--bg-card); padding: 25px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--accent); }
+        .author { margin-top: 15px; font-weight: bold; color: var(--accent); }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-wrapper { max-width: 800px; margin: 0 auto; background: var(--bg-card); padding: 40px; border-radius: 8px; }
+        .faq-item { margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .faq-item h4 { color: var(--accent); margin-bottom: 5px; }
+
+        footer { background: #000; border-top: 1px solid #333; padding: 40px 0; text-align: center; margin-top: 60px; }
+        .footer-links { margin: 20px 0; }
+        .footer-links a { margin: 0 10px; color: var(--text-gray); }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* --- MODAL (Product Detail) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000; display: none;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--bg-card); width: 100%; max-width: 900px; max-height: 90vh;
+            overflow-y: auto; border-radius: 8px; position: relative;
+            display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--accent);
+        }
+        .modal-close { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: var(--text-white); z-index: 10; }
+        .modal-img { height: 100%; min-height: 400px; }
+        .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-details { padding: 40px; }
+        .modal-meta { display: flex; gap: 15px; margin-bottom: 20px; }
+        .badge { background: #333; color: var(--text-white); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; }
+
+        /* --- STICKY WHATSAPP --- */
+        .sticky-wa {
+            position: fixed; bottom: 20px; right: 20px; background-color: #25D366;
+            color: white; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 999; transition: transform 0.3s;
+        }
+        .sticky-wa:hover { transform: scale(1.1); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--primary); padding: 20px; border-bottom: 1px solid #333; }
+            .nav-menu.active { display: flex; }
+            .mobile-toggle { display: block; }
+            .about-grid, .testimonial-grid, .modal-content { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2rem; }
+            .modal-img { height: 300px; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">MWAI <span>MITUMBA</span></div>
+            <div class="mobile-toggle" onclick="toggleMenu()">☰</div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#shop" class="nav-link">Shop</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="https://wa.me/254700000000?text=Hi%20I%20want%20to%20order" class="btn btn-primary">Order Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Delivery Banner -->
+    <div class="delivery-banner">
+        Nationwide Delivery Starting from KES 200 – Order From Anywhere in Kenya!
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Quality Mitumba Bales from <span class="text-accent">UK, Canada, Korea & China</span><br>Delivered Nationwide</h1>
+            <p>Grade A bales for Men, Women, and Kids. Trust Mwai Mitumba Stores Nakuru for quality.</p>
+            <a href="#shop" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured / Shop Section -->
+    <section id="shop">
+        <div class="container">
+            <h2 class="section-title">Shop Our Bales</h2>
+            <p class="section-subtitle">Select by category or origin. Click details for more info.</p>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Bales</button>
+                <button class="filter-btn" onclick="filterProducts('UK')">🇬🇧 UK</button>
+                <button class="filter-btn" onclick="filterProducts('Canada')">🇨🇦 Canada</button>
+                <button class="filter-btn" onclick="filterProducts('Korea')">🇰🇷 Korea</button>
+                <button class="filter-btn" onclick="filterProducts('China')">🇨🇳 China</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                
+                <!-- Product 1 -->
+                <div class="product-card" data-country="UK" data-name="UK Ladies Mix (Assorted)">
+                    <div class="card-img-container">
+                        <!-- LOCAL IMAGE PATH: Change src to 'images/bale-uk.jpg' when ready -->
+                        <img src="https://picsum.photos/seed/ukladies/400/300" alt="UK Ladies Bale">
+                        <span class="country-tag">🇬🇧 UK</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Ladies Assorted Mix</h3>
+                        <p class="card-category">Dresses & Tops | 50kg</p>
+                        <span class="card-price">KES 25,000</span>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="openModal(this)">View Details</button>
+                            <a href="https://wa.me/254700000000?text=Hi,%20I%20want%20to%20order%20UK%20Ladies%20Assorted%20Mix" class="btn btn-primary">Order WA</a>
+                        </div>
+                        <span class="shipping-note">Delivery from KES 200</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-country="Canada" data-name="Canada Men's Jeans">
+                    <div class="card-img-container">
+                        <!-- LOCAL IMAGE PATH: Change src to 'images/bale-canada.jpg' when ready -->
+                        <img src="https://picsum.photos/seed/canadajeans/400/300" alt="Canada Jeans Bale">
+                        <span class="country-tag">🇨🇦 Canada</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Men's Heavy Jeans</h3>
+                        <p class="card-category">Denim | 50kg</p>
+                        <span class="card-price">KES 22,000</span>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="openModal(this)">View Details</button>
+                            <a href="https://wa.me/254700000000?text=Hi,%20I%20want%20to%20order%20Canada%20Men's%20Jeans" class="btn btn-primary">Order WA</a>
+                        </div>
+                        <span class="shipping-note">Delivery from KES 200</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-country="Korea" data-name="Korea Kids Bales">
+                    <div class="card-img-container">
+                        <!-- LOCAL IMAGE PATH: Change src to 'images/bale-korea.jpg' when ready -->
+                        <img src="https://picsum.photos/seed/koreakids/400/300" alt="Korea Kids Bale">
+                        <span class="country-tag">🇰🇷 Korea</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Kids Fancy Wear</h3>
+                        <p class="card-category">Ages 2-10 | 45kg</p>
+                        <span class="card-price">KES 18,000</span>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="openModal(this)">View Details</button>
+                            <a href="https://wa.me/254700000000?text=Hi,%20I%20want%20to%20order%20Korea%20Kids%20Fancy%20Wear" class="btn btn-primary">Order WA</a>
+                        </div>
+                        <span class="shipping-note">Delivery from KES 200</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-country="China" data-name="China Shoes">
+                    <div class="card-img-container">
+                        <!-- LOCAL IMAGE PATH: Change src to 'images/bale-china.jpg' when ready -->
+                        <img src="https://picsum.photos/seed/chinashoes/400/300" alt="China Shoes Bale">
+                        <span class="country-tag">🇨🇳 China</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Ladies & Men Shoes</h3>
+                        <p class="card-category">Assorted | 50 Pairs</p>
+                        <span class="card-price">KES 28,000</span>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="openModal(this)">View Details</button>
+                            <a href="https://wa.me/254700000000?text=Hi,%20I%20want%20to%20order%20China%20Shoes" class="btn btn-primary">Order WA</a>
+                        </div>
+                        <span class="shipping-note">Delivery from KES 200</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Browse Bales</h3>
+                    <p>Filter by country (UK, Canada, Korea, China) or category to find your stock.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Order via WhatsApp</h3>
+                    <p>Click "Order WA" to instantly chat with our sales team for confirmation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Nationwide Delivery</h3>
+                    <p>Relax as we dispatch your bale. Delivery starts from only KES 200 anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TikTok / Social Proof -->
+    <section id="tiktok-proof" style="background: #111;">
+        <div class="container">
+            <h2 class="section-title">TikTok Highlights</h2>
+            <p class="section-subtitle">See what our customers are saying. Follow us @MwaiMitumba</p>
+            <div class="tiktok-grid">
+                <div class="tiktok-card">
+                    <!-- LOCAL IMAGE PATH: Change src to 'images/tiktok-1.jpg' when ready -->
+                    <img src="https://picsum.photos/seed/tiktok1/300/500" style="height:100%; object-fit:cover; opacity:0.6">
+                    <div class="tiktok-overlay">
+                        <h4 style="color:var(--accent)">New UK Stock!</h4>
+                        <p>Just landed in Nakuru. Quality is 🔥 #mitumba #kenya</p>
+                    </div>
+                </div>
+                <div class="tiktok-card">
+                    <!-- LOCAL IMAGE PATH: Change src to 'images/tiktok-2.jpg' when ready -->
+                    <img src="https://picsum.photos/seed/tiktok2/300/500" style="height:100%; object-fit:cover; opacity:0.6">
+                    <div class="tiktok-overlay">
+                        <h4 style="color:var(--accent)">Customer Win</h4>
+                        <p>Delivery to Mombasa complete! Thanks for trusting us. 🇰🇷</p>
+                    </div>
+                </div>
+                <div class="tiktok-card">
+                    <!-- LOCAL IMAGE PATH: Change src to 'images/tiktok-3.jpg' when ready -->
+                    <img src="https://picsum.photos/seed/tiktok3/300/500" style="height:100%; object-fit:cover; opacity:0.6">
+                    <div class="tiktok-overlay">
+                        <h4 style="color:var(--accent)">Bale Opening</h4>
+                        <p>Canada Grade A Men's Jackets. Perfect for the cold season.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <!-- LOCAL IMAGE PATH: Change src to 'images/about-shop.jpg' when ready -->
+                    <img src="https://picsum.photos/seed/store/600/400" alt="Mwai Mitumba Store" style="border-radius: 8px; border: 2px solid var(--accent);">
+                </div>
+                <div>
+                    <h2 class="section-title" style="text-align: left;">About Mwai Mitumba</h2>
+                    <p style="margin-bottom: 20px; color: #ccc;">Founded in Nakuru, Mwai Mitumba Stores has grown to become a trusted partner for second-hand clothing retailers across Kenya.</p>
+                    <p style="margin-bottom: 20px; color: #ccc;">Our vision is simple: Provide affordable, high-quality bales from authentic origins (UK, Canada, Korea, China) and ensure they reach our customers wherever they are.</p>
+                    <p class="text-accent"><strong>No matter where you are in Kenya, we’ll deliver your favorite bales safely starting from KES 200!</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" style="background: var(--bg-dark);">
+        <div class="container">
+            <h2 class="section-title">Customer Love</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"I ordered a Korea bale and the quality was insane. Delivery to Kisii was fast and affordable."</p>
+                    <div class="author">- Mary W., Kisii</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Best customer service on WhatsApp. They helped me pick the right Canada mix for my shop."</p>
+                    <div class="author">- James K., Nairobi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & FAQ -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us & FAQ</h2>
+            <div class="contact-wrapper">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <p>Ready to order? Tap below to chat directly!</p>
+                    <br>
+                    <a href="https://wa.me/254700000000?text=Hi%20I%20want%20to%20order" class="btn btn-primary" style="font-size: 1.2rem;">Chat on WhatsApp</a>
+                </div>
+
+                <div class="faq-item">
+                    <h4>How much is delivery?</h4>
+                    <p>Delivery starts from KES 200 depending on your location and weight of the bale.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Which payment methods do you accept?</h4>
+                    <p>We accept M-Pesa and Bank Transfer. Cash on Delivery (COD) is available for specific regions.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Are the bales Grade A?</h4>
+                    <p>Yes! We specialize in Cream and Grade A bales to ensure you get value for your money.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">MWAI <span>MITUMBA</span></div>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p style="color: #666; font-size: 0.8rem;">&copy; 2023 Mwai Mitumba Stores Nakuru. All Rights Reserved.</p>
+            <p style="color: #666; font-size: 0.8rem; margin-top: 10px;">Nationwide Delivery Starting from KES 200</p>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/254700000000?text=Hi,%20I%20want%20to%20order" class="sticky-wa" title="Order on WhatsApp">
+        <!-- Clean SVG Code -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.7.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- Product Detail Modal (Hidden by default) -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-img">
+                <img id="modalImage" src="" alt="Product Detail">
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle" style="margin-bottom: 10px; color: var(--accent);">Product Title</h2>
+                
+                <div class="modal-meta">
+                    <span class="badge" id="modalCountry">🇬🇧 UK</span>
+                    <span class="badge">Grade A</span>
+                    <span class="badge">Cream</span>
+                </div>
+
+                <h3 id="modalPrice" style="font-size: 2rem; margin-bottom: 20px;">KES 00,000</h3>
+
+                <p style="margin-bottom: 20px; color: #ccc;">
+                    This high-quality bale contains authentic items sourced directly from <span id="modalCountryText">Country</span>. 
+                    Items are gently used, sorted for quality, and packed in 50kg bales (approx 50-60 pieces depending on item type).
+                    Perfect for resale in boutiques or open markets.
+                </p>
+
+                <ul style="margin-bottom: 30px; color: #ccc; padding-left: 20px; list-style-type: disc;">
+                    <li>Condition: Grade A (Cream/Assorted)</li>
+                    <li>Weight: 50kg</li>
+                    <li>Origin: Guaranteed Source</li>
+                    <li>Delivery: Nationwide from KES 200</li>
+                </ul>
+
+                <a id="modalWhatsapp" href="#" class="btn btn-primary" style="width: 100%;">Order This Bale via WhatsApp</a>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">We deliver anywhere in Kenya starting at KES 200</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Wait for the page to load completely before running script
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Variables
+            const navMenu = document.getElementById('navMenu');
+            const modal = document.getElementById('productModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPrice = document.getElementById('modalPrice');
+            const modalCountry = document.getElementById('modalCountry');
+            const modalCountryText = document.getElementById('modalCountryText');
+            const modalWhatsapp = document.getElementById('modalWhatsapp');
+
+            // Toggle Mobile Menu
+            window.toggleMenu = function() {
+                navMenu.classList.toggle('active');
+            }
+
+            // Product Filter Logic
+            window.filterProducts = function(country) {
+                const cards = document.querySelectorAll('.product-card');
+                const buttons = document.querySelectorAll('.filter-btn');
+
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if(btn.innerText.includes(country) || (country === 'all' && btn.innerText === 'All Bales')) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                cards.forEach(card => {
+                    if (country === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        if (card.getAttribute('data-country') === country) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            // Modal Logic
+            window.openModal = function(button) {
+                const card = button.closest('.product-card');
+                const title = card.getAttribute('data-name');
+                const country = card.getAttribute('data-country');
+                const price = card.querySelector('.card-price').innerText;
+                const imgSrc = card.querySelector('img').src;
+
+                modalTitle.innerText = title;
+                modalPrice.innerText = price;
+                modalImg.src = imgSrc;
+                modalCountryText.innerText = country;
+                
+                let flag = '';
+                if(country === 'UK') flag = '🇬🇧';
+                if(country === 'Canada') flag = '🇨🇦';
+                if(country === 'Korea') flag = '🇰🇷';
+                if(country === 'China') flag = '🇨🇳';
+                modalCountry.innerText = `${flag} ${country}`;
+
+                const encodedMsg = encodeURIComponent(`Hi, I want to order the ${title} (${country}) for ${price}. I am interested in nationwide delivery.`);
+                modalWhatsapp.href = `https://wa.me/254700000000?text=${encodedMsg}`;
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            window.closeModal = function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal if clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    window.closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
